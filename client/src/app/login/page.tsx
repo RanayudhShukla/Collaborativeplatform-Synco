@@ -41,11 +41,9 @@ export default function LoginPage() {
 
   const onSubmit = async (data: any) => {
     if (isLogin) {
-      const success = await login(data.email, data.password);
-      if (success) router.push('/dashboard');
+      await login(data.email, data.password);
     } else {
-      const success = await signup(data.name, data.email, data.password);
-      if (success) router.push('/dashboard');
+      await signup(data.name, data.email, data.password);
     }
   };
 
