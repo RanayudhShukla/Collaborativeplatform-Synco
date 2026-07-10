@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf5ec; /* Premium Cream Background */
+  --foreground: #1c1d1a; /* Warm Charcoal Text */
+  --card: #ffffff;
+  --card-foreground: #1c1d1a;
+  --primary: #10b981; /* Emerald Green */
+  --primary-foreground: #ffffff;
+  --muted: #f4efdf; /* Warm Cream-Tinted Muted */
+  --muted-foreground: #5e6459;
+  --border: #e8e2d2; /* Soft Warm Borders */
+  
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(28, 29, 26, 0.05);
+  --glass-glow: rgba(16, 185, 129, 0.01);
+}
+
+.dark {
+  --background: #050807; /* Dark Forest Green / Charcoal Black */
+  --foreground: #f0fdf4;
+  --card: #090e0c;
+  --card-foreground: #f0fdf4;
+  --primary: #10b981;
+  --primary-foreground: #ffffff;
+  --muted: #0f1a14;
+  --muted-foreground: #7da18f;
+  --border: #1a2b22;
+  
+  --glass-bg: rgba(9, 14, 12, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-glow: rgba(16, 185, 129, 0.04);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+/* Customized Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.02), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.dark .glass-card {
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Pulse edit animations */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.pulse-active {
+  animation: pulse-ring 2s infinite;
+}
+
+/* Real-Time cursor styles */
+.remote-cursor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 50;
+  display: inline-block;
+  width: 2px;
+  height: 1.25rem;
+  background-color: var(--primary);
+  transition: all 0.1s ease-out;
+}
+
+.remote-cursor-label {
+  position: absolute;
+  top: -1.25rem;
+  left: 0;
+  padding: 1px 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: white;
+  border-radius: 3px;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
