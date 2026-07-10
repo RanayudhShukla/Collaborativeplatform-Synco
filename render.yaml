@@ -2,20 +2,19 @@ services:
   - type: web
     name: synco-backend
     env: node
-    plan: free
     rootDir: server
     buildCommand: npm install && npm run build
     startCommand: npm start
     envVars:
       - key: PORT
-        value: 5000
+        value: "5000"
       - key: NODE_ENV
-        value: production
+        value: "production"
       - key: MONGODB_URI
-        sync: false # You will paste your MongoDB Atlas URI here in the Render dashboard
+        value: "paste_your_mongodb_atlas_uri_here"
       - key: JWT_SECRET
-        generateValue: true # Render will automatically generate a secure secret
+        generateValue: true
       - key: JWT_REFRESH_SECRET
-        generateValue: true # Render will automatically generate a secure secret
+        generateValue: true
       - key: CORS_ORIGIN
-        value: https://client-lac-iota.vercel.app
+        value: "https://client-lac-iota.vercel.app"
