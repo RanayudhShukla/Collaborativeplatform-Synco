@@ -2,6 +2,8 @@
 
 SynCo is a production-grade, real-time document collaboration and communication platform built from scratch. It utilizes **Next.js App Router**, **Node/Express**, **Socket.IO**, and **MongoDB** to enable seamless, conflict-free collaborative writing using custom fractional-indexing CRDT algorithms.
 
+### 🌐 Live Demo: [https://client-lac-iota.vercel.app](https://client-lac-iota.vercel.app)
+
 ---
 
 ## 🏗️ Architecture Diagram
