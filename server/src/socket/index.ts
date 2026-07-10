@@ -5,8 +5,8 @@ import { DocumentModel } from '../models/Document';
 import { MessageModel } from '../models/Message';
 import { ActivityModel } from '../models/Activity';
 import { NotificationModel } from '../models/Notification';
-import { applyOperations, crdtToText } from '../../../shared/src/crdt';
-import { ActiveUserPresence, CRDTOperation } from '../../../shared/src/types';
+import { applyOperations, crdtToText } from '../shared/crdt';
+import { ActiveUserPresence, CRDTOperation } from '../shared/types';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_access_token_key_12345';
 

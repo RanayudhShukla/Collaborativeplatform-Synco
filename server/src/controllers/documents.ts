@@ -3,8 +3,8 @@ import { AuthenticatedRequest } from '../middleware/auth';
 import { DocumentModel } from '../models/Document';
 import { WorkspaceModel } from '../models/Workspace';
 import { ActivityModel } from '../models/Activity';
-import { generatePositionBetween } from '../../../shared/src/crdt';
-import { CRDTChar } from '../../../shared/src/types';
+import { generatePositionBetween } from '../shared/crdt';
+import { CRDTChar } from '../shared/types';
 import crypto from 'crypto';
 
 // Helper to convert plain text into a valid CRDT state
